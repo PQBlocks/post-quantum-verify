@@ -4,7 +4,7 @@ The National Institute of Standards and Technology (NIST) supplies these
 [ACVP-Server test vectors](https://github.com/usnistgov/ACVP-Server/tree/3adf0837732eab0f801b387692b2db2166687208/gen-val/json-files/ML-DSA-sigVer-FIPS204).
 On 2026-12-27 PQBlocks selected all 45 pure external cases of vector set 42
 from the external, pure ML-DSA groups 1, 3 and 5. To reproduce `sigver.json`,
-run `node test/extract-vectors.js <directory>` with both source files. The script copies each selected case, prepends its group's `parameterSet` and
+run `node tests/extract-vectors.js <directory>` with both source files. The script copies each selected case, prepends its group's `parameterSet` and
 `tgId`, and appends the matching `testPassed` value by group and case ID from
 the expected results. All byte strings remain hexadecimal.
 These samples test interoperability. They do not establish ACVP validation.

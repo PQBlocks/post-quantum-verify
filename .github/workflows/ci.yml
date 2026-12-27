@@ -18,9 +18,9 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm run types
+      - run: npm run build
       - run: node examples/release.js
-      - run: bash test/consumer.sh
+      - run: bash tests/consumer.sh
       - if: matrix.node == 26
         run: |
           npx playwright install --with-deps chromium

@@ -37,3 +37,4 @@ for (const algorithm of ['ML-DSA-44','ML-DSA-65','ML-DSA-87']) {
     }
   }
 }
+console.log('Peak process RSS (KiB):', process.resourceUsage().maxRSS);

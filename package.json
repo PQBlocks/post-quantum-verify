@@ -29,17 +29,19 @@
   "files": [
     "src",
     "SECURITY.md",
-    "BENCHMARKS.md"
+    "BENCHMARKS.md",
+    "NOTICE"
   ],
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test tests/*.test.js",
     "bench": "node bench.js",
-    "browser": "node test/browser.js",
-    "types": "tsc --noEmit --strict --module nodenext --target es2022 test/types.ts"
+    "browser": "node tests/browser.js",
+    "types": "tsc --noEmit --strict --module nodenext --target es2022 tests/types.ts",
+    "build": "node --check src/index.js && node --check src/core.js && node --check src/portable.js && npm run types"
   },
   "peerDependencies": {
     "@noble/post-quantum": "0.8.1"
@@ -54,5 +56,13 @@
     "esbuild": "0.28.2",
     "playwright": "1.66.1",
     "typescript": "7.1.2"
+  },
+  "author": "Govind Dubey <contact@pqblocks.org> (https://github.com/MrGovindDubey)",
+  "homepage": "https://docs.pqblocks.org/packages/post-quantum-verify/",
+  "bugs": {
+    "url": "https://github.com/PQBlocks/post-quantum-verify/issues"
+  },
+  "engines": {
+    "node": ">=24.7.0"
   }
 }

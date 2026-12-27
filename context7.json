@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "@pqblocks/post-quantum-verify",
+  "description": "Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.",
+  "excludeFolders": [
+    "tests",
+    "node_modules"
+  ],
+  "excludeFiles": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "VERIFICATION_REPORT.md"
+  ]
+}

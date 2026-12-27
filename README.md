@@ -1,10 +1,17 @@
 # PQBlocks Post-Quantum Verify
 
+[![Status: Preview](https://img.shields.io/badge/status-Preview-9a6700.svg)](CHANGELOG.md)
+[![npm](https://img.shields.io/npm/v/@pqblocks/post-quantum-verify)](https://www.npmjs.com/package/@pqblocks/post-quantum-verify)
+[![CI](https://github.com/PQBlocks/post-quantum-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/PQBlocks/post-quantum-verify/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.org-007e89)](https://docs.pqblocks.org/packages/post-quantum-verify/)
+
 Check a detached ML-DSA signature or require **both Ed25519 and ML-DSA** before accepting a release. The caller pins the keys and the expected payload type. A missing second signature fails even when the first one is valid.
 
 ES modules with TypeScript declarations. The default entry uses WebCrypto with zero runtime dependencies. The optional portable entry uses Noble for ML-DSA. Neither entry makes network requests.
 
-## Install
+## Installation
+
+**npm:** [@pqblocks/post-quantum-verify](https://www.npmjs.com/package/@pqblocks/post-quantum-verify) · **Docs:** [Package guide](https://docs.pqblocks.org/packages/post-quantum-verify/)
 
 Install [version 0.1.0 from npm](https://www.npmjs.com/package/@pqblocks/post-quantum-verify) for Node.js 24.7+ or a browser bundler.
 
@@ -27,6 +34,77 @@ npm install ./pqblocks-post-quantum-verify-0.1.0.tgz
 </details>
 
 If the runtime lacks native ML-DSA, install `npm install --save-exact @noble/post-quantum@0.8.1` and import from `@pqblocks/post-quantum-verify/portable`. Dual verification still requires WebCrypto Ed25519 and a secure context. Choose a backend at integration time. There is no automatic fallback.
+
+## Quickstart
+
+Run this example as an ES module on Node.js 24.7 or later. It generates a temporary key pair and signs a short message. In a real client, provision the public key separately from the download.
+
+```javascript
+import { verifySignature } from '@pqblocks/post-quantum-verify';
+
+const algorithm = 'ML-DSA-65';
+const { subtle } = crypto;
+const keys = await subtle.generateKey(algorithm, false, ['sign', 'verify']);
+const publicKey = new Uint8Array(await subtle.exportKey('raw-public', keys.publicKey));
+const message = new TextEncoder().encode('release-1');
+const signature = new Uint8Array(await subtle.sign(algorithm, keys.privateKey, message));
+const check = () => verifySignature({ algorithm, publicKey, signature, message });
+
+if (await check() !== true) throw Error('Unexpected rejection');
+message[0] ^= 1;
+if (await check() !== false) throw Error('Unexpected acceptance');
+console.log('Original accepted. Modified message rejected.');
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Pins["Caller pins algorithm and keys"] --> Guard["Check types and lengths"]
+    Bytes["Message or payload and signatures"] --> Guard
+    Guard -->|Raw| Raw["Snapshot message and context"]
+    Guard -->|Dual| Frame["Frame type and payload with DSSEv1"]
+    Frame --> Ed["Verify Ed25519"]
+    Ed -->|Valid| Verify["Verify ML-DSA with empty context"]
+    Raw --> Backend{"Selected ML-DSA backend"}
+    Verify --> Backend
+    Backend --> Native["WebCrypto"]
+    Backend --> Portable["Noble"]
+    Native --> Result["Boolean decision"]
+    Portable --> Result
+    Ed -->|Invalid| Reject["Reject"]
+```
+
+### What happens when a signature is stripped?
+
+```mermaid
+sequenceDiagram
+    participant C as Release client
+    participant V as Verifier
+    participant E as Ed25519
+    participant M as ML-DSA
+    C->>V: Pinned keys, type, bytes and signatures
+    alt Missing signature or wrong pair lengths
+        V-->>C: false
+    else Complete pair
+        V->>V: Copy inputs and build one DSSEv1 frame
+        V->>E: Verify the frame
+        alt Invalid Ed25519 signature
+            V-->>C: false
+        else Valid Ed25519 signature
+            V->>M: Verify the same frame
+            M-->>V: Valid or invalid
+            V-->>C: Return ML-DSA result
+        end
+    end
+```
+
+Errors can interrupt either path. Treat every rejected promise as verification failure.
+
+| API | Trusted configuration | Input to verify | Result |
+|---|---|---|---|
+| `verifySignature` | Algorithm, public key, optional context | Message and raw signature | `Promise<boolean>` |
+| `verifyArtifact` | Algorithm, both public keys, expected payload type | Payload and two signatures in either order | `Promise<boolean>` |
 
 ## Check a release
 
@@ -94,6 +172,11 @@ npm run browser
 npm run bench
 ```
 
-Tests include all 45 external pure cases from [NIST sample set 42](test/fixtures/NOTICE.md), plus mutation, signature stripping, order and type checks. Browser tests use Chromium. Other browser engines have not been verified here. [Benchmarks](BENCHMARKS.md) include both code paths. Read [security limits](SECURITY.md) before adoption. No independent audit or certification is claimed.
+Tests include all 45 external pure cases from [NIST sample set 42](tests/fixtures/NOTICE.md), plus mutation, signature stripping, order and type checks. Browser tests use Chromium. Other browser engines have not been verified here. [Benchmarks](BENCHMARKS.md) include both code paths. Read [security limits](SECURITY.md) before adoption. No independent audit or certification is claimed.
 
-Apache-2.0. The [NIST fixtures](test/fixtures/NOTICE.md) carry their own terms.
+Apache-2.0. The [NIST fixtures](tests/fixtures/NOTICE.md) carry their own terms.
+
+
+## Reference
+
+[Use cases](USE_CASES.md) · [Security notes](SECURITY_NOTES.md) · [Testing](TESTING.md) · [Verification report](VERIFICATION_REPORT.md) · [Evidence](EVIDENCE.md) · [Change history](CHANGELOG.md) · [Contributor guide](AGENTS.md)

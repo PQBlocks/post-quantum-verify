@@ -1,0 +1,9 @@
+PQBlocks Post-Quantum Verify
+Copyright 2026 Govind Dubey and the PQBlocks Authors
+
+This software is distributed under the Apache License, Version 2.0.
+Project home: https://github.com/PQBlocks/post-quantum-verify
+
+The test suite includes NIST sample data. See tests/fixtures/NOTICE.md in
+the source repository for provenance and the NIST terms. The sample data
+is excluded from the npm distribution.

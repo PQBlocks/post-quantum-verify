@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it in your research."
+type: software
+title: "PQBlocks Post-Quantum Verify"
+version: "0.1.0"
+date-released: 2026-12-27
+license: Apache-2.0
+repository-code: "https://github.com/PQBlocks/post-quantum-verify"
+url: "https://www.npmjs.com/package/@pqblocks/post-quantum-verify"
+authors:
+  - family-names: Dubey
+    given-names: Govind
+    affiliation: PQBlocks
+    website: "https://github.com/MrGovindDubey"
+  - name: "The PQBlocks Authors"
+keywords:
+  - ML-DSA
+  - Ed25519
+  - DSSE
+  - WebCrypto
+  - software supply chain
