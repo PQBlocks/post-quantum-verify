@@ -1,0 +1,58 @@
+{
+  "name": "@pqblocks/post-quantum-verify",
+  "version": "0.1.0",
+  "description": "Verify ML-DSA signatures and dual-signed DSSE artifacts with pinned public keys.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PQBlocks/post-quantum-verify.git"
+  },
+  "keywords": [
+    "post-quantum",
+    "ml-dsa",
+    "dsse",
+    "ed25519",
+    "webcrypto",
+    "supply-chain"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./portable": {
+      "types": "./src/index.d.ts",
+      "default": "./src/portable.js"
+    }
+  },
+  "files": [
+    "src",
+    "SECURITY.md",
+    "BENCHMARKS.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node bench.js",
+    "browser": "node test/browser.js",
+    "types": "tsc --noEmit --strict --module nodenext --target es2022 test/types.ts"
+  },
+  "peerDependencies": {
+    "@noble/post-quantum": "0.8.1"
+  },
+  "peerDependenciesMeta": {
+    "@noble/post-quantum": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@noble/post-quantum": "0.8.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
+  }
+}
