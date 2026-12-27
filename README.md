@@ -6,10 +6,14 @@ ES modules with TypeScript declarations. The default entry uses WebCrypto with z
 
 ## Install
 
-Use the versioned GitHub archive with Node.js 24.7+ or a browser bundler.
+Use the versioned GitHub archive with Node.js 24.7+ or a browser bundler. These Linux commands download and check the local package, including on npm versions that disallow remote tarball installs.
 
 ```sh
-npm install https://github.com/PQBlocks/post-quantum-verify/releases/download/v0.1.0/pqblocks-post-quantum-verify-0.1.0.tgz
+set -e
+release=https://github.com/PQBlocks/post-quantum-verify/releases/download/v0.1.0
+curl -fsSLO "$release/pqblocks-post-quantum-verify-0.1.0.tgz"
+echo "498a7d3afd50cdea753be94a489bfba145385282daad8cd74c59612a5ca9b9b1  pqblocks-post-quantum-verify-0.1.0.tgz" | sha256sum -c -
+npm install ./pqblocks-post-quantum-verify-0.1.0.tgz
 ```
 
 If the runtime lacks native ML-DSA, install `npm install --save-exact @noble/post-quantum@0.8.1` and import from `@pqblocks/post-quantum-verify/portable`. Dual verification still requires WebCrypto Ed25519 and a secure context. Choose a backend at integration time. There is no automatic fallback.
