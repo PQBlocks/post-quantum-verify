@@ -7,6 +7,10 @@
 
 Check a detached ML-DSA signature or require **both Ed25519 and ML-DSA** before accepting a release. The caller pins the keys and the expected payload type. A missing second signature fails even when the first one is valid.
 
+[Open the signature lab in StackBlitz](https://stackblitz.com/github/PQBlocks/post-quantum-verify/tree/main/examples/signature-lab) · [Run it locally](examples/signature-lab/README.md)
+
+Change one digit in a release message and watch the portable verifier check the original signature against the new bytes.
+
 ES modules with TypeScript declarations. The default entry uses WebCrypto with zero runtime dependencies. The optional portable entry uses Noble for ML-DSA. Neither entry makes network requests.
 
 ## Installation

@@ -6,6 +6,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Added
 
+- Browser signature lab with an independent Web Crypto fixture and editable UTF-8 message.
+
 - Test inventory, evidence references, verification report, security notes, use cases and citation metadata.
 - Executable README quickstart, architecture and protocol diagrams, and a packed consumer check for the quickstart.
 - Peak process memory reporting for the benchmark suite.

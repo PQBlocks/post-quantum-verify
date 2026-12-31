@@ -1,0 +1,11 @@
+{
+  "name": "pqblocks-signature-lab",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "@pqblocks/post-quantum-verify": "0.1.0",
+    "@noble/post-quantum": "0.8.1"
+  },
+  "devDependencies": { "vite": "8.4.6" }
+}
