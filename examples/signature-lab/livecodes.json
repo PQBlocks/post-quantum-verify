@@ -1,0 +1,15 @@
+{
+  "title": "PQBlocks · Which release did we sign?",
+  "markup": {
+    "language": "html",
+    "content": "<header><a href=\"https://pqblocks.org/\">PQBlocks</a> / Post Quantum Blocks</header>\n<h1>Which release did we sign?</h1>\n<p>We signed <code>release=1.0.0</code> with ML-DSA-65. Change the last digit or add a space. The public key and signature stay fixed as you type.</p>\n<label for=\"message\">Release message</label>\n<input id=\"message\" value=\"release=1.0.0\" maxlength=\"48\" spellcheck=\"false\" autocomplete=\"off\">\n<small>Use sample text only. Verification runs in this browser.</small>\n<button id=\"edit\">Try 1.0.1</button> <button id=\"reset\">Reset</button>\n<section>\n<output for=\"message\" aria-live=\"polite\">Loading verifier…</output>\n<p id=\"details\"></p>\n<strong>UTF-8 bytes</strong>\n<pre id=\"bytes\"></pre>\n<small>Highlighted bytes differ from the signed message at the same position.</small>\n</section>\n<p>The fixture contains a public key and a signature produced with Node.js Web Crypto. A valid signature ties these bytes to this key. For a real release, establish who owns the key separately.</p>\n<a href=\"https://docs.pqblocks.org/packages/post-quantum-verify/\">Verifier documentation</a> · <a href=\"https://pqblocks.org/algorithms/ml-dsa/\">ML-DSA guide</a>"
+  },
+  "style": {
+    "language": "css",
+    "content": ":root{color-scheme:light dark;--accent:light-dark(#086a72,#68e6df);--line:light-dark(#cbd5db,#48565f)}\nbody{margin:0 auto;max-width:42rem;padding:clamp(1rem,5vw,3rem);font:1rem/1.55 system-ui,sans-serif}\na{color:var(--accent)}header{font:600 .85rem ui-monospace,monospace;letter-spacing:.04em}\nh1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.12;letter-spacing:-.04em}\nlabel{display:block;font-weight:650}\ninput{box-sizing:border-box;width:100%;font:1.1rem monospace;border:1px solid var(--line);padding:.8rem;margin:.4rem 0}\nbutton{padding:.6rem .9rem;background:none;border:1px solid var(--accent);border-radius:.3rem;cursor:pointer;color:var(--accent);font:inherit}\nsection{margin:1.5rem 0;padding:1rem 0;border-block:1px solid var(--line)}\noutput{font-size:1.25rem;font-weight:650;color:var(--accent)}\noutput[data-valid=false]{color:light-dark(#a23513,#ffb099)}\npre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}\nmark{border-bottom:2px solid currentColor}\nsmall{display:block;margin-bottom:.8rem}"
+  },
+  "script": {
+    "language": "javascript",
+    "content": "// The sample contains a public key and a signed message.\n// Source: https://github.com/PQBlocks/post-quantum-verify/tree/main/examples/signature-lab\nconst verifier = document.createElement(\"script\");\nverifier.src = \"https://pqblocks.org/javascripts/signature-lab.js\";\nverifier.crossOrigin = \"anonymous\";\nverifier.integrity = \"sha384-Vw+SVy65uv9gdHxbdFlLaZPjFxC2y/zFF+4u1oP7NqQKXE91oHm+YX2Xga9AVUQo\";\nverifier.onerror = () => document.querySelector(\"output\").textContent = \"Unable to load the sample verifier.\";\ndocument.body.append(verifier);"
+  }
+}
